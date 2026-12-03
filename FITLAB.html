@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIT LAB | AI Fitness &amp; Nutrition</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. DESIGN TOKENS ===== */
+:root{--bg:#0F1115;--bg2:#181C24;--card:#1C222C;--bd:#272E3B;--tx:#F8FAFC;--tx2:#94A3B8;--g:#A3E635;--b:#38BDF8;--r:16px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.9 Vazirmatn,Tahoma,sans-serif;overflow-x:hidden}
+bdi,.en{unicode-bidi:isolate}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+[hidden]{display:none!important}
+h1{font-size:clamp(40px,6vw,56px);line-height:1.3;font-weight:800}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.4;font-weight:800}
+h3{font-size:22px;font-weight:600}
+.sec{padding:80px 6vw;max-width:1280px;margin:auto}
+.sub{color:var(--tx2);font-size:16px}
+.small{font-size:14.5px;color:var(--tx2)}
+.btn{font:600 16px Vazirmatn,Tahoma,sans-serif;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:12px 26px;border-radius:12px;cursor:pointer;transition:.2s;display:inline-block}
+.btn:hover{transform:translateY(-2px);border-color:var(--g)}
+.btn.g{background:var(--g);color:#0F1115;border-color:var(--g)}
+.btn.b{background:var(--b);color:#0F1115;border-color:var(--b)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--g);color:var(--g)}
+.tag.b{border-color:var(--b);color:var(--b)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:24px;transition:.25s}
+.card:hover{border-color:#3a4558;box-shadow:0 10px 30px #0006}
+/* ===== 2. NAV ===== */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:12px 5vw;background:#0F1115ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);overflow-x:auto}
+nav .logo{font-weight:800;font-size:22px;color:var(--g);margin-inline-end:auto;white-space:nowrap}
+nav a.l{padding:6px 14px;border-radius:10px;font-size:15px;color:var(--tx2);white-space:nowrap}
+nav a.l:hover,nav a.l.on{color:var(--tx);background:var(--bg2)}
+/* ===== 3. HERO ===== */
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;justify-content:space-between;gap:48px;padding:40px 6vw;overflow:hidden;background:radial-gradient(ellipse at 20% 40%,#38bdf81a,transparent 55%),radial-gradient(ellipse at 80% 60%,#a3e6351a,transparent 55%)}
+.hero .pic{width:min(480px,42vw);aspect-ratio:16/9;object-fit:cover;border-radius:20px;border:1px solid var(--bd);box-shadow:0 20px 50px #0008}
+.hero .in{position:relative;z-index:2;max-width:640px;padding:60px 0}
+.hero h1 span{color:var(--g)}
+.hero p{margin:18px 0 30px;color:#cbd5e1;font-size:18px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:36px}
+.ico{font-size:34px;width:60px;height:60px;display:grid;place-items:center;border-radius:16px;background:#a3e6351a;margin-bottom:14px}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.split img{border-radius:20px;border:1px solid var(--bd);aspect-ratio:16/9;object-fit:cover;width:100%;background:var(--card)}
+.band{background:var(--bg2);border-block:1px solid var(--bd)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.chips span{background:var(--card);border:1px solid var(--bd);padding:2px 14px;border-radius:99px;font-size:15px}
+.orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bae6fd,var(--b) 40%,#0c4a6e 100%);box-shadow:0 0 60px #38bdf866,inset 0 0 30px #0006;animation:fl 5s ease-in-out infinite}
+.orb.sm{width:44px;height:44px;box-shadow:0 0 18px #38bdf866;animation:none}
+@keyframes fl{50%{transform:translateY(-10px) scale(1.04)}}
+.steps{counter-reset:s}
+.steps .card::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--g);color:#0F1115;font-weight:800;margin-bottom:12px}
+.cta{text-align:center;background:radial-gradient(ellipse at 50% 0,#a3e63522,transparent 60%)}
+footer{border-top:1px solid var(--bd);padding:30px 6vw;color:var(--tx2);font-size:14.5px;text-align:center}
+/* ===== 4. AI COACH ===== */
+.coach{display:grid;grid-template-columns:330px 1fr;gap:18px;padding:18px 3vw;min-height:calc(100vh - 62px)}
+.side{display:flex;flex-direction:column;gap:16px}
+.side .card{padding:18px}
+label{display:block;font-size:14.5px;color:var(--tx2);margin:8px 0 2px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:9px 12px;font:16px Vazirmatn,Tahoma,sans-serif}
+input:focus,select:focus,textarea:focus{border-color:var(--b)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.err{color:#fca5a5;font-size:13.5px;min-height:0}
+.pw{display:flex;gap:6px}
+.st{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:8px;color:var(--tx2)}
+.dot{width:10px;height:10px;border-radius:50%;background:#64748b}
+.dot.ok{background:var(--g)}.dot.bad{background:#f87171}
+.chat{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--bd);border-radius:20px;overflow:hidden;height:calc(100vh - 98px);min-height:520px}
+.chead{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--bd)}
+.chead .btn{margin-inline-start:auto;padding:6px 14px;font-size:14px}
+.msgs{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.m{max-width:min(760px,92%);padding:12px 16px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.m.u{align-self:flex-start;background:#a3e63522;border:1px solid #a3e63555}
+.m.a{align-self:flex-end;background:var(--card);border:1px solid var(--bd)}
+.m.a.e{border-color:#f87171;color:#fecaca}
+.m.a.wide{max-width:100%;width:100%}
+.ld{display:flex;gap:6px;align-items:center;color:var(--b);font-size:14.5px}
+.ld i{width:8px;height:8px;border-radius:50%;background:var(--b);animation:bl 1s infinite}
+.ld i:nth-child(2){animation-delay:.15s}.ld i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.2;transform:scale(.6)}}
+.inp{display:flex;gap:10px;padding:14px;border-top:1px solid var(--bd);align-items:flex-end}
+.inp textarea{resize:none;height:56px;font-size:16px}
+.qs{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 10px}
+.qs button{font:14px Vazirmatn,Tahoma,sans-serif;background:none;color:var(--b);border:1px solid #38bdf855;border-radius:99px;padding:3px 12px;cursor:pointer}
+.qs button:hover{background:#38bdf81a}
+/* plan cards */
+.tabs{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
+.tabs button{font:600 14.5px Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--tx2);border:1px solid var(--bd);border-radius:10px;padding:5px 16px;cursor:pointer}
+.tabs button.on{color:#0F1115;background:var(--g);border-color:var(--g)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;white-space:normal}
+.pc{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.pc h4{color:var(--g);font-size:18px}
+.pc.n h4{color:var(--b)}
+details{border-top:1px solid var(--bd);padding:6px 0;font-size:15.5px}
+summary{cursor:pointer;font-weight:600}
+.pc ul{padding-inline-start:20px;font-size:15px}
+.pc .btn{padding:3px 12px;font-size:13.5px;margin-top:8px}
+/* ===== 5. DASHBOARD ===== */
+.dgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:28px}
+.c8{grid-column:span 8}.c4{grid-column:span 4}.c6{grid-column:span 6}.c12{grid-column:span 12}
+.bars{display:flex;align-items:flex-end;gap:14px;height:220px;margin-top:20px;border-bottom:1px solid var(--bd);padding-bottom:4px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;cursor:pointer}
+.bar b{width:100%;max-width:46px;background:linear-gradient(var(--g),#4d7c0f);border-radius:8px 8px 0 0;transform-origin:bottom;animation:gr .8s both;transition:filter .2s}
+.bar:hover b,.bar:focus b{filter:brightness(1.25)}
+.bar .tip{position:absolute;top:-6px;background:#000c;border:1px solid var(--bd);padding:0 8px;border-radius:8px;font-size:13px;opacity:0;transition:.2s;white-space:nowrap}
+.bar:hover .tip,.bar:focus .tip{opacity:1}
+@keyframes gr{from{transform:scaleY(0)}}
+.days{display:flex;gap:14px;font-size:13.5px;color:var(--tx2);text-align:center}.days span{flex:1}
+.kpi{font-size:34px;font-weight:800;color:var(--g)}
+.kpi.b{color:var(--b)}
+svg.don{width:150px;height:150px;transform:rotate(-90deg)}
+.empty{border:1px dashed var(--bd);border-radius:12px;padding:18px;color:var(--tx2);font-size:15px}
+/* ===== 6. RESPONSIVE / MOTION ===== */
+@media(max-width:900px){.split,.coach{grid-template-columns:1fr}.c8,.c4,.c6{grid-column:span 12}.chat{height:75vh}.hero{flex-direction:column;align-items:flex-start}.hero .pic{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="ناوبری اصلی">
+  <a class="logo" href="#home" aria-label="FIT LAB">FIT LAB</a>
+  <a class="l" href="#home" data-r="home">صفحه اصلی</a>
+  <a class="l" href="#fitness" data-r="fitness">تناسب اندام</a>
+  <a class="l" href="#nutrition" data-r="nutrition">تغذیه هوشمند</a>
+  <a class="l" href="#features" data-r="features">امکانات</a>
+  <a class="l" href="#coach" data-r="coach"><bdi>AI Coach</bdi></a>
+  <a class="l" href="#dashboard" data-r="dashboard"><bdi>Dashboard</bdi></a>
+</nav>
+
+<!-- ===== VIEW: HOME ===== -->
+<main class="view" id="home">
+  <header class="hero">
+    <div class="in">
+      <span class="tag"><bdi>Smart Fitness</bdi></span>
+      <h1><bdi>FIT LAB</bdi><br><span>تناسب اندام هوشمند، زندگی سالم‌تر</span></h1>
+      <p>مربی هوش مصنوعی فارسی‌زبان که با شناخت اطلاعات و هدف شما، برنامه ورزشی و تغذیه‌ای متناسب پیشنهاد می‌دهد؛ ایمن، قابل‌فهم و مرحله‌به‌مرحله.</p>
+      <div class="row"><a class="btn g" href="#coach">ورود به <bdi>AI Coach</bdi></a><a class="btn" href="#fitness">کشف FIT LAB</a></div>
+    </div>
+    <img class="pic" src="assets/gym.webp" width="2720" height="1530" alt="سالن بدنسازی مدرن با دستگاه‌ها و وزنه‌ها" onerror="this.style.display='none'">
+  </header>
+
+  <section class="sec" id="fitness">
+    <h2>چرا تحرک مهم است؟</h2>
+    <p class="sub">سه ستون یک سبک زندگی سالم؛ بدون ادعای آماری، فقط اصول پایه.</p>
+    <div class="grid3">
+      <div class="card"><div class="ico">💪</div><h3>سلامت جسمانی</h3><p class="sub">تمرین منظم به قدرت، انعطاف و استقامت کمک می‌کند و انجام کارهای روزمره را آسان‌تر می‌سازد.</p></div>
+      <div class="card"><div class="ico">🧠</div><h3>سلامت روان</h3><p class="sub">حرکت بدنی بخشی از مراقبت از ذهن است؛ روتین ثابت حس کنترل و انرژی بهتری می‌دهد.</p></div>
+      <div class="card"><div class="ico">🥗</div><h3>تغذیه سالم</h3><p class="sub">غذای متعادل سوخت تمرین است. پایداری مهم‌تر از سخت‌گیری افراطی است.</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="nutrition"><div class="sec split" style="grid-template-columns:1fr;max-width:820px">
+    <div>
+      <span class="tag"><bdi>Smart Nutrition</bdi></span>
+      <h2>تغذیه هوشمند و متعادل</h2>
+      <p class="sub" style="margin:12px 0">بشقاب متعادل یعنی پروتئین، کربوهیدرات‌های کامل، چربی‌های مفید و سبزیجات در کنار هم.</p>
+      <div class="chips"><span>پروتئین</span><span>کربوهیدرات</span><span>چربی مفید</span><span>فیبر و سبزیجات</span><span>آب کافی</span></div>
+      <p class="sub">عادت‌های ساده مثل آماده‌سازی غذا، مصرف آب و وعده‌های منظم کمک می‌کنند. AI Coach بر اساس اطلاعات شما پیشنهادهای شخصی‌سازی‌شده می‌دهد؛ این پیشنهادها درمان پزشکی نیستند.</p>
+    </div>
+  </div></section>
+
+  <section class="sec" id="features"><div class="split" style="grid-template-columns:1fr;max-width:820px">
+    <div>
+      <div class="row" style="align-items:center"><div class="orb" aria-hidden="true"></div><span class="tag b"><bdi>FIT LAB AI COACH</bdi></span></div>
+      <h2 style="margin-top:16px">با مربی هوشمند خود آشنا شوید</h2>
+      <p class="sub" style="margin:12px 0 22px">گفت‌وگو به فارسی، درک اصطلاحات ورزشی انگلیسی، ساخت برنامه ورزشی و غذایی به‌صورت کارت‌های تعاملی، و تغییر برنامه با یک درخواست.</p>
+      <a class="btn b" href="#coach">باز کردن صفحه AI Coach</a>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="sec">
+    <h2>FIT LAB چگونه کار می‌کند؟</h2>
+    <div class="grid3 steps">
+      <div class="card"><h3>اطلاعات و هدف</h3><p class="sub">سن، قد، وزن، هدف و سطح فعالیت را وارد کنید.</p></div>
+      <div class="card"><h3>گفت‌وگو با مربی</h3><p class="sub">سؤال بپرسید، تمرین‌ها را توضیح بخواهید یا تغییر بدهید.</p></div>
+      <div class="card"><h3>برنامه شخصی</h3><p class="sub">برنامه ورزشی و تغذیه را به‌شکل کارت‌های قابل‌باز‌شدن دریافت کنید.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec cta">
+    <h2>آماده شروع هستید؟</h2>
+    <p class="sub" style="margin:10px 0 24px">اولین برنامه شخصی خود را همین حالا بسازید.</p>
+    <a class="btn g" href="#coach">شروع با <bdi>AI Coach</bdi></a>
+  </section>
+</main>
+
+<!-- ===== VIEW: AI COACH ===== -->
+<main class="view coach" id="coach" hidden>
+  <aside class="side">
+    <div class="card">
+      <h3 style="font-size:18px">اتصال به <bdi>API</bdi></h3>
+      <label for="key">کلید API</label>
+      <div class="pw"><input id="key" type="password" dir="ltr" autocomplete="off" placeholder="API Key"><button type="button" class="btn" id="eye" aria-label="نمایش یا پنهان کردن کلید" style="padding:6px 12px">👁</button></div>
+      <button type="button" class="btn b" id="conn" style="margin-top:10px;width:100%">اتصال</button>
+      <div class="st" role="status" aria-live="polite"><span class="dot" id="dot"></span><span id="cst">متصل نیست</span></div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:18px">اطلاعات کاربر</h3>
+      <form id="pf" novalidate>
+        <div class="two">
+          <div><label for="age">سن *</label><input id="age" type="number" inputmode="numeric"></div>
+          <div><label for="h">قد (cm) *</label><input id="h" type="number" inputmode="numeric"></div>
+          <div><label for="w">وزن (kg) *</label><input id="w" type="number" inputmode="numeric"></div>
+          <div><label for="gen">جنسیت</label><select id="gen"><option value="">ترجیح می‌دهم نگویم</option><option>آقا</option><option>خانم</option></select></div>
+        </div>
+        <label for="goal">هدف *</label>
+        <select id="goal"><option value="">انتخاب کنید</option><option>تناسب اندام عمومی</option><option>افزایش قدرت و عضله</option><option>کاهش چربی (بزرگسال)</option><option>بهبود استقامت</option><option>عادت‌های سالم</option></select>
+        <label for="act">سطح فعالیت</label>
+        <select id="act"><option value="">نامشخص</option><option>کم‌تحرک</option><option>سبک (۱–۲ بار در هفته)</option><option>متوسط (۳–۴ بار)</option><option>زیاد (۵ بار به بالا)</option></select>
+        <label for="note">شرایط یا محدودیت‌ها</label>
+        <textarea id="note" rows="2" placeholder="مثلاً درد زانو، آلرژی غذایی…"></textarea>
+        <div class="err" id="perr" role="alert"></div>
+        <button class="btn g" style="width:100%;margin-top:10px">ثبت و ساخت برنامه</button>
+      </form>
+      <div id="sum" hidden></div>
+    </div>
+  </aside>
+
+  <section class="chat" aria-label="گفت‌وگو با FIT LAB AI COACH">
+    <div class="chead"><div class="orb sm" aria-hidden="true"></div><div><b><bdi>FIT LAB AI COACH</bdi></b><div class="small" id="hs">آماده گفت‌وگو</div></div><button type="button" class="btn" id="newc">گفت‌وگوی جدید</button></div>
+    <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
+    <div class="qs" id="qs"></div>
+    <div class="inp">
+      <textarea id="in" aria-label="پیام شما" placeholder="پیام خود را بنویسید… (Enter برای ارسال)"></textarea>
+      <button type="button" class="btn b" id="send">ارسال</button>
+      <button type="button" class="btn" id="stop" hidden>لغو</button>
+    </div>
+  </section>
+</main>
+
+<!-- ===== VIEW: DASHBOARD ===== -->
+<main class="view sec" id="dashboard" hidden>
+  <h2><bdi>Smart Analytics</bdi> · تحلیل عملکرد</h2>
+  <p class="sub">نمای کلی فعالیت، تغذیه و پیشرفت شما.</p>
+  <div class="dgrid">
+    <div class="card c8"><h3>فعالیت هفتگی</h3><div class="small">دقیقه فعالیت در روز؛ برای دیدن مقدار، موس یا فوکوس را روی ستون ببرید.</div><div class="bars" id="bars"></div><div class="days" id="days"></div></div>
+    <div class="card c4"><h3>خلاصه هفته</h3><div class="kpi" id="k1">–</div><div class="small">مجموع دقیقه فعالیت</div><div class="kpi b" id="k2" style="margin-top:12px">–</div><div class="small">جلسه تمرینی</div></div>
+    <div class="card c6"><h3>نمای تغذیه</h3><div class="row" style="align-items:center;margin-top:10px">
+      <svg class="don" viewBox="0 0 42 42" role="img" aria-label="نمودار سهم درشت‌مغذی‌ها"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#272E3B" stroke-width="5"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#A3E635" stroke-width="5" stroke-dasharray="45 55"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#38BDF8" stroke-width="5" stroke-dasharray="30 70" stroke-dashoffset="-45"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#94A3B8" stroke-width="5" stroke-dasharray="25 75" stroke-dashoffset="-75"/></svg>
+      <div class="small">🟢 کربوهیدرات ۴۵٪<br>🔵 پروتئین ۳۰٪<br>⚪ چربی ۲۵٪</div></div></div>
+    <div class="card c6"><h3>پیشرفت</h3><div class="empty" style="margin-top:10px">هنوز جلسه‌ای ثبت نشده است.</div></div>
+    <div class="card c12"><h3>نکات عملکرد</h3><ul class="sub" style="padding-inline-start:22px"><li>میانگین فعالیت در پایان هفته بالاتر است.</li><li>روزهای استراحت بخشی از برنامه هستند.</li><li>برای نکات شخصی، از <a href="#coach" style="color:var(--b)">AI Coach</a> بپرسید.</li></ul></div>
+  </div>
+</main>
+
+<footer><bdi>FIT LAB</bdi> · توصیه‌های هوش مصنوعی جایگزین مشاوره پزشکی نیستند.</footer>
+
+<script>
+/* ===== 1. CONSTANTS & STATE ===== */
+const API_BASE='https://api.gapgpt.app/v1',MODEL='gapgpt-gemma-26b-a4b',ENDPOINT='/chat/completions';
+let apiKey='',profile=null,hist=[],ctrl=null,busy=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== 2. ROUTER ===== */
+const VIEWS=['home','coach','dashboard'],ANCH=['fitness','nutrition','features'];
+function route(){
+  let h=(location.hash||'#home').slice(1),v=VIEWS.includes(h)?h:'home';
+  document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!==v);
+  document.querySelectorAll('nav a.l').forEach(a=>a.classList.toggle('on',a.dataset.r===h));
+  if(ANCH.includes(h)){const t=document.getElementById(h);t&&t.scrollIntoView();}else scrollTo(0,0);
+  if(v==='dashboard')drawDash();
+}
+addEventListener('hashchange',route);
+
+/* ===== 3. API ===== */
+async function callAPI(msgs,max){
+  ctrl=new AbortController();
+  const body={model:MODEL,messages:msgs};if(max)body.max_tokens=max;
+  let r;
+  try{r=await fetch(API_BASE+ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+apiKey},body:JSON.stringify(body),signal:ctrl.signal});}
+  catch(e){
+    if(e.name==='AbortError')throw new Error('درخواست لغو شد.');
+    throw new Error('ارتباط برقرار نشد. اینترنت را بررسی کنید. اگر سرویس درخواست مستقیم از مرورگر را مسدود کرده باشد (CORS)، برای استفاده از این سرویس به یک بک‌اند امن یا اتصال مجاز مرورگر نیاز است.');
+  }
+  if(r.status===401||r.status===403)throw new Error('کلید API نامعتبر است.');
+  if(r.status===429)throw new Error('تعداد درخواست‌ها زیاد است؛ کمی بعد دوباره تلاش کنید.');
+  if(r.status>=500)throw new Error('سرور سرویس هوش مصنوعی خطا داد. بعداً تلاش کنید.');
+  if(!r.ok)throw new Error('درخواست ناموفق بود (کد '+r.status+').');
+  let d;try{d=await r.json();}catch(e){throw new Error('قالب پاسخ سرویس غیرمنتظره است.');}
+  const t=d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;
+  if(typeof t!=='string')throw new Error('قالب پاسخ سرویس غیرمنتظره است.');
+  if(!t.trim())throw new Error('پاسخ خالی دریافت شد.');
+  return t;
+}
+function sysPrompt(){
+  let s='تو «FIT LAB AI COACH» هستی، مربی تناسب اندام و تغذیه. به فارسی روان پاسخ بده و اصطلاحات انگلیسی ورزشی را بفهم. فقط درباره ورزش، تغذیه و سلامت عمومی صحبت کن. توصیه‌ها باید ایمن و پایدار باشند؛ رژیم افراطی، گرسنگی، کاهش بی‌دلیل کالری، تمرین خطرناک و مکمل اثبات‌نشده ممنوع است. وانمود نکن در سایتی جست‌وجو کرده‌ای و منبع علمی، آمار یا مقادیر دقیق تغذیه‌ای نساز. برای کاربر زیر ۱۸ سال: نسخه کاهش وزن و کالری محدود نده، روی عادت سالم و فعالیت مناسب سن تمرکز کن و بدن‌شرمی نکن. در شرایط پزشکی یا نیازهای ویژه غذایی ارجاع به پزشک بده. پیشنهادها درمان پزشکی نیستند. '
+  +'اگر کاربر برنامه ورزشی یا غذایی خواست، یک بلوک ```json با این ساختار بده (فیلدهای نامطمئن را خالی بگذار) و کنارش چند جمله توضیح بنویس: {"summary":"","workout":[{"day":"","title":"","exercises":[{"name":"","sets":"","rest":"","notes":""}]}],"nutrition":[{"meal":"","category":"","items":[""],"portion":"","alternatives":[""]}],"tips":[""]} . در غیر این صورت فقط متن عادی بنویس.';
+  if(profile)s+='\nاطلاعات کاربر: سن '+profile.age+'، قد '+profile.h+' سانتی‌متر، وزن '+profile.w+' کیلوگرم، هدف: '+profile.goal+(profile.gen?'، جنسیت: '+profile.gen:'')+(profile.act?'، فعالیت: '+profile.act:'')+(profile.note?'، شرایط: '+profile.note:'')+'.';
+  return s;
+}
+
+/* ===== 4. CONNECT ===== */
+function setConn(ok,txt){$('#dot').className='dot '+(ok===true?'ok':ok===false?'bad':'');$('#cst').textContent=txt;}
+$('#eye').onclick=()=>{const k=$('#key');k.type=k.type==='password'?'text':'password';};
+$('#conn').onclick=async()=>{
+  const v=$('#key').value.trim();if(!v){setConn(false,'کلید API را وارد کنید');return;}
+  apiKey=v;$('#conn').disabled=true;setConn(null,'در حال بررسی اتصال…');
+  try{await callAPI([{role:'user',content:'سلام'}],5);setConn(true,'متصل شد');}
+  catch(e){apiKey='';setConn(false,e.message);}
+  $('#conn').disabled=false;ctrl=null;
+};
+
+/* ===== 5. PROFILE FORM ===== */
+$('#pf').onsubmit=e=>{
+  e.preventDefault();
+  const age=+$('#age').value,h=+$('#h').value,w=+$('#w').value,goal=$('#goal').value,er=[];
+  if(!(age>=10&&age<=100))er.push('سن باید بین ۱۰ تا ۱۰۰ باشد.');
+  if(!(h>=100&&h<=230))er.push('قد باید بین ۱۰۰ تا ۲۳۰ سانتی‌متر باشد.');
+  if(!(w>=25&&w<=250))er.push('وزن باید بین ۲۵ تا ۲۵۰ کیلوگرم باشد.');
+  if(!goal)er.push('هدف را انتخاب کنید.');
+  $('#perr').innerHTML=er.map(esc).join('<br>');
+  if(er.length)return;
+  profile={age,h,w,goal,gen:$('#gen').value,act:$('#act').value,note:$('#note').value.trim().slice(0,300)};
+  const s=$('#sum');s.hidden=false;
+  s.innerHTML='<div class="chips"><span>'+age+' سال</span><span>'+h+' cm</span><span>'+w+' kg</span><span>'+esc(goal)+'</span></div><div class="small">برای اصلاح، فرم را ویرایش و دوباره ثبت کنید.</div>';
+  send('با اطلاعات من یک برنامه ورزشی و یک برنامه غذایی شخصی‌سازی‌شده بساز.');
+};
+
+/* ===== 6. CHAT ===== */
+function addMsg(cls,html){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;$('#msgs').appendChild(d);d.scrollIntoView({block:'end'});return d;}
+function setBusy(b,t){busy=b;$('#send').disabled=b;$('#stop').hidden=!b;$('#hs').textContent=b?t:'آماده گفت‌وگو';}
+function greet(){addMsg('a','سلام! من FIT LAB AI COACH هستم. ابتدا کلید API را وصل کنید و اطلاعاتتان را ثبت کنید، یا مستقیم سؤالتان را بپرسید.');
+  $('#qs').innerHTML='';['تمرین‌ها را ساده‌تر کن','یک جایگزین برای وعده شام بده','حرکت اول را توضیح بده'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>{$('#in').value=q;$('#in').focus();};$('#qs').appendChild(b);});}
+async function send(text){
+  text=(text||'').trim();
+  if(busy||!text)return;
+  if(!apiKey){addMsg('a e','ابتدا کلید API را وارد و روی «اتصال» بزنید.');return;}
+  addMsg('u',esc(text));$('#in').value='';
+  hist.push({role:'user',content:text});
+  const ld=addMsg('a','<div class="ld"><i></i><i></i><i></i><span>در حال دریافت پاسخ هوش مصنوعی…</span></div>');
+  setBusy(true,'در حال ارسال درخواست…');
+  try{
+    setTimeout(()=>busy&&($('#hs').textContent='در حال دریافت پاسخ هوش مصنوعی…'),50);
+    const t=await callAPI([{role:'system',content:sysPrompt()},...hist.slice(-16)]);
+    hist.push({role:'assistant',content:t});ld.remove();render(t);
+  }catch(e){hist.pop();ld.remove();addMsg('a e',esc(e.message));}
+  ctrl=null;setBusy(false);
+}
+$('#send').onclick=()=>send($('#in').value);
+$('#in').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('#in').value);}};
+$('#stop').onclick=()=>ctrl&&ctrl.abort();
+$('#newc').onclick=()=>{if(ctrl)ctrl.abort();hist=[];$('#msgs').innerHTML='';greet();};
+
+/* ===== 7. PLAN RENDERING (validated JSON → cards) ===== */
+const arr=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()):[];
+const str=s=>typeof s==='string'||typeof s==='number'?String(s).trim():'';
+function parsePlan(t){
+  const m=t.match(/```json\s*([\s\S]*?)```/i);let raw=m?m[1]:(t.trim().startsWith('{')?t.trim():null);
+  if(!raw)return null;
+  try{
+    const p=JSON.parse(raw),out={summary:str(p.summary),tips:arr(p.tips),workout:[],nutrition:[],rest:m?t.replace(m[0],'').trim():''};
+    if(Array.isArray(p.workout))p.workout.forEach(d=>{if(!d||typeof d!=='object')return;const ex=(Array.isArray(d.exercises)?d.exercises:[]).filter(x=>x&&str(x.name)).map(x=>({name:str(x.name),sets:str(x.sets),rest:str(x.rest),notes:str(x.notes)}));if(ex.length)out.workout.push({day:str(d.day),title:str(d.title),ex});});
+    if(Array.isArray(p.nutrition))p.nutrition.forEach(n=>{if(n&&str(n.meal))out.nutrition.push({meal:str(n.meal),cat:str(n.category),items:arr(n.items),portion:str(n.portion),alt:arr(n.alternatives)});});
+    return out.workout.length||out.nutrition.length?out:null;
+  }catch(e){return null;}
+}
+function render(t){
+  const p=parsePlan(t);
+  if(!p){addMsg('a',esc(t));return;}
+  const d=addMsg('a wide','');
+  const ask=(q)=>'<button type="button" class="btn" data-q="'+esc(q)+'">'+'درباره این بپرس</button>';
+  let h=p.rest?'<div style="margin-bottom:8px">'+esc(p.rest)+'</div>':'';
+  h+='<div class="tabs" role="tablist"><button type="button" class="on" data-t="s">خلاصه</button>'+(p.workout.length?'<button type="button" data-t="w">برنامه ورزشی</button>':'')+(p.nutrition.length?'<button type="button" data-t="n">برنامه تغذیه</button>':'')+'</div>';
+  h+='<div data-p="s" class="pg"><div class="pc" style="grid-column:1/-1"><h4>خلاصه برنامه</h4><p>'+esc(p.summary||'خلاصه‌ای ارائه نشد.')+'</p>'+(p.tips.length?'<ul>'+p.tips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<button type="button" class="btn" data-q="این برنامه را تغییر بده: ">درخواست تغییر برنامه</button></div></div>';
+  h+='<div data-p="w" class="pg" hidden>'+p.workout.map(w=>'<div class="pc"><h4>'+esc(w.day||'جلسه')+(w.title?' · '+esc(w.title):'')+'</h4>'+w.ex.map(x=>'<details><summary>'+esc(x.name)+'</summary>'+(x.sets?'<div>ست/تکرار: '+esc(x.sets)+'</div>':'')+(x.rest?'<div>استراحت: '+esc(x.rest)+'</div>':'')+(x.notes?'<div class="small">'+esc(x.notes)+'</div>':'')+ask('حرکت «'+x.name+'» را دقیق‌تر توضیح بده.')+'</details>').join('')+'</div>').join('')+'</div>';
+  h+='<div data-p="n" class="pg" hidden>'+p.nutrition.map(n=>'<div class="pc n"><h4>'+esc(n.meal)+'</h4>'+(n.cat?'<span class="tag b">'+esc(n.cat)+'</span>':'')+'<details><summary>جزئیات</summary>'+(n.items.length?'<ul>'+n.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(n.portion?'<div>سهم پیشنهادی: '+esc(n.portion)+'</div>':'')+(n.alt.length?'<div class="small">جایگزین: '+n.alt.map(esc).join('، ')+'</div>':'')+'</details>'+ask('درباره وعده «'+n.meal+'» توضیح بده.')+'</div>').join('')+'</div>';
+  d.innerHTML=h;
+  d.onclick=e=>{
+    const t=e.target.closest('[data-t]'),q=e.target.closest('[data-q]');
+    if(t){d.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b===t));d.querySelectorAll('[data-p]').forEach(s=>s.hidden=s.dataset.p!==t.dataset.t);}
+    if(q){$('#in').value=q.dataset.q;$('#in').focus();}
+  };
+}
+
+/* ===== 8. DASHBOARD ===== */
+function drawDash(){
+  const D=[['شنبه',40],['یکشنبه',65],['دوشنبه',30],['سه‌شنبه',80],['چهارشنبه',55],['پنجشنبه',90],['جمعه',20]];
+  $('#bars').innerHTML=D.map(d=>'<div class="bar" tabindex="0" role="img" aria-label="'+d[0]+': '+d[1]+' دقیقه"><span class="tip">'+d[1]+' دقیقه</span><b style="height:'+d[1]+'%"></b></div>').join('');
+  $('#days').innerHTML=D.map(d=>'<span>'+d[0]+'</span>').join('');
+  $('#k1').textContent=D.reduce((a,d)=>a+d[1],0);$('#k2').textContent=D.filter(d=>d[1]>=50).length;
+}
+
+/* ===== 9. INIT ===== */
+greet();route();
+</script>
+</body>
+</html>
