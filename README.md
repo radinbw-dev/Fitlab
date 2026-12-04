@@ -94,4 +94,4 @@ FIT LAB توصیه‌های هوش مصنوعی ارائه می‌دهد و **ج
 ساخته شده با ❤️ توسط رادین باونه
 
 - 🔗 [پروفایل GitHub](https://github.com/radinbw-dev)
-- 💼 [پروفایل لینکدین](https://linkedin.com/in/radin-bawaneh)
+- 💼 [پروفایل لینکدین](https://www.linkedin.com/in/رادین-باونه-385080448)
